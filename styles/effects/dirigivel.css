@@ -1,0 +1,144 @@
+/* Barco voador. */
+
+.tyt-fx--dirigivel {
+  --dg-size: 44cqh;
+  background: #000;
+}
+
+.tyt-fx--dirigivel .dg-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tyt-fx--dirigivel .dg-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--dg-sky0), var(--dg-sky1) 58%, var(--dg-sky2));
+}
+
+.tyt-fx--dirigivel .dg-stars {
+  animation: dg-twinkle 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes dg-twinkle {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+.tyt-fx--dirigivel .dg-orb {
+  position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #fff, var(--dg-orb) 60%);
+  box-shadow: 0 0 calc(var(--r) * 1.5) calc(var(--r) * 0.4) color-mix(in srgb, var(--dg-orb) 55%, transparent), 0 0 calc(var(--r) * 7) calc(var(--r) * 2) color-mix(in srgb, var(--dg-orb) 20%, transparent);
+}
+
+.tyt-fx--dirigivel .dg-bank {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  animation: dg-roll 60s linear infinite;
+}
+
+.tyt-fx--dirigivel .dg-bank svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes dg-roll {
+  to { transform: translateX(-50%); }
+}
+
+.tyt-fx--dirigivel .dg-bank--far {
+  opacity: 0.8;
+}
+
+.tyt-fx--dirigivel .dg-fly {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  height: var(--dg-size);
+  translate: -50% -50%;
+}
+
+.tyt-fx--dirigivel .dg-bob {
+  height: 100%;
+  animation: dg-bob 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes dg-bob {
+  0% { transform: translateY(-1.6cqh) rotate(-1.6deg); }
+  100% { transform: translateY(1.6cqh) rotate(1.2deg); }
+}
+
+.tyt-fx--dirigivel .dg-svg,
+.tyt-fx--dirigivel .dg-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 2.4cqh 2cqh rgb(0 0 0 / 22%));
+}
+
+.tyt-fx--dirigivel .dg-img.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.tyt-fx--dirigivel.dg-model-helices .dg-envelope,
+.tyt-fx--dirigivel.dg-model-balao .dg-rotors {
+  display: none;
+}
+
+.tyt-fx--dirigivel .dg-rotor {
+  animation: dg-spin 0.16s linear infinite alternate;
+}
+
+.tyt-fx--dirigivel .dg-rotor--b {
+  animation-delay: -0.08s;
+}
+
+@keyframes dg-spin {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(-1); }
+}
+
+.tyt-fx--dirigivel .dg-prop {
+  animation: dg-prop 0.12s linear infinite alternate;
+}
+
+@keyframes dg-prop {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-1); }
+}
+
+.tyt-fx--dirigivel.dg-sky-noite .dg-windows {
+  filter: drop-shadow(0 0 3px #ffcf6a) drop-shadow(0 0 8px #ffb040);
+}
+
+.tyt-fx--dirigivel .dg-wisp {
+  position: absolute;
+  left: 100%;
+  width: var(--w);
+  height: calc(var(--w) * 0.18);
+  background: radial-gradient(ellipse, rgb(255 255 255 / 55%), transparent 70%);
+  filter: blur(1cqh);
+  animation: dg-wisp 12s linear infinite;
+}
+
+.tyt-fx--dirigivel.dg-sky-noite .dg-wisp { opacity: 0.25; }
+.tyt-fx--dirigivel.dg-sky-poente .dg-wisp { opacity: 0.7; }
+
+@keyframes dg-wisp {
+  to { transform: translateX(calc(-100cqw - 100%)); }
+}
+
+.tyt-fx--dirigivel .dg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+}

@@ -1,0 +1,138 @@
+/* Nave cruzando. */
+
+.tyt-fx--nave {
+  --nv-engine: #7fe0ff;
+  --nv-neb: #6b3fd6;
+  --nv-size: 24cqh;
+  background: #02030a;
+  animation: nv-in calc(var(--tyt-in) * 0.45) ease-out both;
+}
+
+@keyframes nv-in {
+  from { opacity: 0; }
+}
+
+.tyt-fx--nave .nv-space {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 72% 28%, #11204a, transparent 60%),
+    radial-gradient(ellipse at 18% 82%, #0b1533, transparent 55%),
+    linear-gradient(#02030a, #070c1e);
+}
+
+.tyt-fx--nave .nv-nebula {
+  position: absolute;
+  inset: -20% -40% -20% -10%;
+  background:
+    radial-gradient(ellipse 34% 26% at var(--nx) var(--ny), color-mix(in srgb, var(--nv-neb) 60%, transparent), transparent 70%),
+    radial-gradient(ellipse 26% 20% at calc(var(--nx) + 16%) calc(var(--ny) + 14%), color-mix(in srgb, var(--nv-neb) 40%, #ff5fa2), transparent 70%),
+    radial-gradient(ellipse 30% 18% at calc(var(--nx) - 12%) calc(var(--ny) + 22%), color-mix(in srgb, var(--nv-neb) 35%, #3fd6ff), transparent 70%);
+  filter: blur(2.5cqh);
+  opacity: 0.75;
+  animation: nv-drift 50s linear infinite;
+}
+
+@keyframes nv-drift {
+  to { transform: translateX(-18%); }
+}
+
+.tyt-fx--nave .nv-planet {
+  position: absolute;
+  right: -10cqh;
+  bottom: -64cqh;
+  width: 118cqh;
+  height: 118cqh;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #9ad6ff, #2b6cb0 35%, #0d2547 70%, #02060f 100%);
+  box-shadow: 0 0 7cqh 1.4cqh rgb(110 190 255 / 35%);
+  animation: nv-planet 90s linear infinite;
+}
+
+@keyframes nv-planet {
+  to { transform: translateX(-30cqw); }
+}
+
+.tyt-fx--nave .nv-planet-bands {
+  position: absolute;
+  inset: -20%;
+  background: repeating-linear-gradient(172deg, rgb(255 255 255 / 9%) 0 3cqh, transparent 3cqh 7cqh, rgb(0 0 0 / 9%) 7cqh 9.5cqh);
+  animation: nv-bands 40s linear infinite;
+}
+
+@keyframes nv-bands {
+  to { transform: translateX(-20%); }
+}
+
+.tyt-fx--nave .nv-planet-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 28% 22%, transparent 28%, rgb(0 0 0 / 78%) 74%);
+}
+
+.tyt-fx--nave .nv-fly {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  height: var(--nv-size);
+  translate: -50% -50%;
+}
+
+.tyt-fx--nave .nv-bob {
+  position: relative;
+  height: 100%;
+  animation: nv-bob 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes nv-bob {
+  0% { transform: translateY(-1.4cqh) rotate(-1.2deg); }
+  100% { transform: translateY(1.4cqh) rotate(0.8deg); }
+}
+
+.tyt-fx--nave .nv-svg,
+.tyt-fx--nave .nv-img {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 1.2cqh 2cqh rgb(0 0 0 / 60%));
+}
+
+.tyt-fx--nave .nv-img.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.tyt-fx--nave .nv-flame {
+  position: absolute;
+  width: calc(var(--nv-size) * 1.5);
+  translate: -100% -50%;
+  background: radial-gradient(ellipse 100% 50% at 100% 50%, #fff 0 10%, var(--nv-engine) 30%, transparent 72%);
+  filter: blur(0.25cqh);
+  transform-origin: 100% 50%;
+  mix-blend-mode: screen;
+  animation: nv-flame 80ms steps(2) infinite alternate;
+  transition: width 400ms ease-in;
+}
+
+.tyt-fx--nave.nv-boost .nv-flame {
+  width: calc(var(--nv-size) * 3.4);
+}
+
+@keyframes nv-flame {
+  from { transform: scaleX(0.9) scaleY(0.92); opacity: 0.9; }
+  to { transform: scaleX(1.06) scaleY(1); opacity: 1; }
+}
+
+.tyt-fx--nave .nv-nav {
+  animation: nv-blink 1.3s steps(1) infinite;
+}
+
+.tyt-fx--nave .nv-nav--b {
+  animation-delay: 650ms;
+}
+
+@keyframes nv-blink {
+  0% { opacity: 1; }
+  30% { opacity: 0.1; }
+}

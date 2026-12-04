@@ -1,0 +1,96 @@
+/* Ampulheta e relógio. */
+
+.tyt-fx--ampulheta .ah-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tyt-fx--ampulheta .ah-back {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #1a2848, #070b18 70%);
+}
+
+.tyt-fx--ampulheta.ah-vela .ah-back {
+  background: radial-gradient(ellipse at 50% 45%, #4a2a12, #120804 72%);
+}
+
+.tyt-fx--ampulheta.ah-arcano .ah-back {
+  background: radial-gradient(ellipse at 50% 45%, #3a1a5a, #0a0414 72%);
+}
+
+.tyt-fx--ampulheta.ah-escuro .ah-back {
+  background: radial-gradient(ellipse at 50% 45%, #1c1c1c, #030303 72%);
+}
+
+.tyt-fx--ampulheta .ah-gears {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+}
+
+.tyt-fx--ampulheta.ah-vela .ah-gears { opacity: 0.2; }
+
+.tyt-fx--ampulheta .ah-gear {
+  position: absolute;
+  translate: -50% -50%;
+  fill: var(--ah-c);
+  animation: ah-spin 60s linear infinite;
+}
+
+@keyframes ah-spin {
+  to { rotate: 360deg; }
+}
+
+.tyt-fx--ampulheta .ah-mote {
+  position: absolute;
+  width: 0.5cqh;
+  height: 0.5cqh;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ah-c) 70%, #fff);
+  box-shadow: 0 0 1cqh color-mix(in srgb, var(--ah-c) 80%, transparent);
+  opacity: 0;
+  animation: ah-mote 10s ease-in-out infinite;
+}
+
+@keyframes ah-mote {
+  0% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 0.7; }
+  70% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(4cqh, -12cqh); }
+}
+
+.tyt-fx--ampulheta .ah-stage {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  height: 68cqh;
+  translate: -50% -50%;
+}
+
+.tyt-fx--ampulheta .ah-glass,
+.tyt-fx--ampulheta .ah-clock {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+  filter: drop-shadow(0 2cqh 3cqh rgb(0 0 0 / 60%));
+}
+
+.tyt-fx--ampulheta .ah-clock {
+  height: 92%;
+  margin-top: 4%;
+}
+
+.tyt-fx--ampulheta.ah-vela .ah-stage::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle, rgb(255 180 90 / 22%), transparent 60%);
+  animation: ah-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ah-glow {
+  to { opacity: 0.6; }
+}

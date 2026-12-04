@@ -1,0 +1,97 @@
+/* Clima. */
+
+.tyt-fx--clima {
+  background: #000;
+}
+
+.tyt-fx--clima .cl-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tyt-fx--clima .cl-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--cl-sky0), var(--cl-sky1) 55%, var(--cl-sky2));
+}
+
+.tyt-fx--clima .cl-stars {
+  animation: cl-twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes cl-twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.tyt-fx--clima .cl-hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tyt-fx--clima .cl-band {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 34%;
+  translate: 0 -50%;
+  background:
+    radial-gradient(ellipse 18% 50% at 12% 50%, color-mix(in srgb, var(--cl-fog) 55%, transparent), transparent 70%),
+    radial-gradient(ellipse 22% 40% at 38% 55%, color-mix(in srgb, var(--cl-fog) 45%, transparent), transparent 70%),
+    radial-gradient(ellipse 16% 45% at 62% 45%, color-mix(in srgb, var(--cl-fog) 50%, transparent), transparent 70%),
+    radial-gradient(ellipse 20% 50% at 88% 52%, color-mix(in srgb, var(--cl-fog) 45%, transparent), transparent 70%);
+  filter: blur(2cqh);
+  opacity: 0.55;
+  animation: cl-drift 50s linear infinite;
+}
+
+.tyt-fx--clima.cl-nevasca .cl-band,
+.tyt-fx--clima.cl-areia .cl-band {
+  opacity: 0.85;
+  height: 50%;
+}
+
+@keyframes cl-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.tyt-fx--clima .cl-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, #e8f0ff, #8ea6c8 70%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.tyt-fx--clima .cl-bolt {
+  opacity: 0;
+}
+
+.tyt-fx--clima.cl-areia .cl-fx {
+  filter: blur(0.6px);
+}
+
+.tyt-fx--clima.cl-areia .cl-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 45%, rgb(240 190 120 / 30%), rgb(120 70 30 / 45%));
+  mix-blend-mode: overlay;
+}
+
+.tyt-fx--clima .cl-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 50%, rgb(0 0 0 / 65%));
+}
+
+.tyt-fx--clima .cl-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+}

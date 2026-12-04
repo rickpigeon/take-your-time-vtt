@@ -1,0 +1,149 @@
+/* Cortina de teatro. */
+
+.tyt-fx--cortina {
+  --ct-cloth: #7d0f1a;
+  --ct-fringe: #d6ad4c;
+  --ct-floor: 9cqh;
+}
+
+.tyt-fx--cortina .ct-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tyt-fx--cortina .ct-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ct-floor);
+  background:
+    linear-gradient(var(--ct-fringe), color-mix(in srgb, var(--ct-fringe) 40%, #000)) top / 100% 0.5cqh no-repeat,
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0%) 0 11cqh, rgb(0 0 0 / 35%) 11cqh 11.25cqh),
+    linear-gradient(#5a3a20, #24140a);
+  box-shadow: 0 -1cqh 3cqh rgb(0 0 0 / 50%);
+}
+
+.tyt-fx--cortina .ct-footlight {
+  position: absolute;
+  top: -1.1cqh;
+  width: 3.2cqh;
+  height: 1.6cqh;
+  translate: -50% 0;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 100%, #fffbea, #ffd27a 45%, #b0701c 75%);
+  box-shadow: 0 -3cqh 6cqh 1.5cqh rgb(255 196 100 / 28%);
+  animation: ct-flicker 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes ct-flicker {
+  0% { filter: brightness(1); }
+  60% { filter: brightness(0.86); }
+  100% { filter: brightness(1.08); }
+}
+
+.tyt-fx--cortina .ct-panel {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--ct-floor) - 0.6cqh);
+  width: 51%;
+  overflow: hidden;
+  background: var(--ct-cloth);
+}
+
+.tyt-fx--cortina .ct-panel--left {
+  left: 0;
+  transform-origin: 0 50%;
+  box-shadow: inset -1.6cqh 0 2.4cqh rgb(0 0 0 / 55%);
+}
+
+.tyt-fx--cortina .ct-panel--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  box-shadow: inset 1.6cqh 0 2.4cqh rgb(0 0 0 / 55%);
+}
+
+.tyt-fx--cortina .ct-panel--full {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+
+.tyt-fx--cortina .ct-folds {
+  position: absolute;
+  inset: 0 -4cqh;
+  background:
+    linear-gradient(rgb(0 0 0 / 45%), transparent 22%, transparent 62%, rgb(0 0 0 / 50%)),
+    repeating-linear-gradient(90deg,
+      rgb(0 0 0 / 62%) 0,
+      rgb(0 0 0 / 18%) 2.2cqh,
+      rgb(255 255 255 / 12%) 4.6cqh,
+      rgb(255 255 255 / 4%) 5.6cqh,
+      rgb(0 0 0 / 22%) 7.4cqh,
+      rgb(0 0 0 / 62%) 9.4cqh);
+  animation: ct-sway 5.5s ease-in-out infinite alternate;
+}
+
+.tyt-fx--cortina .ct-panel--right .ct-folds {
+  animation-delay: -2.4s;
+}
+
+@keyframes ct-sway {
+  from { transform: translateX(-0.8cqh) skewX(-0.4deg); }
+  to { transform: translateX(0.8cqh) skewX(0.4deg); }
+}
+
+.tyt-fx--cortina .ct-hem {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.6cqh;
+  background:
+    linear-gradient(var(--ct-fringe), color-mix(in srgb, var(--ct-fringe) 55%, #000)) top / 100% 0.9cqh no-repeat,
+    repeating-linear-gradient(90deg, var(--ct-fringe) 0 0.22cqh, transparent 0.22cqh 0.55cqh) bottom / 100% 1.7cqh no-repeat;
+  filter: drop-shadow(0 0.3cqh 0.3cqh rgb(0 0 0 / 60%));
+}
+
+.tyt-fx--cortina .ct-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15cqh;
+  z-index: 2;
+  background:
+    linear-gradient(rgb(0 0 0 / 45%), rgb(0 0 0 / 0%) 60%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 45%) 0, rgb(255 255 255 / 10%) 3cqh, rgb(0 0 0 / 45%) 6cqh),
+    var(--ct-cloth);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% 72% no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 97%, transparent 100%) bottom / 20cqh 30% repeat-x;
+  mask: linear-gradient(#000, #000) top / 100% 72% no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 97%, transparent 100%) bottom / 20cqh 30% repeat-x;
+  filter: drop-shadow(0 1cqh 1.4cqh rgb(0 0 0 / 60%));
+}
+
+.tyt-fx--cortina .ct-valance-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  height: 1.1cqh;
+  background: linear-gradient(color-mix(in srgb, var(--ct-fringe) 70%, #fff), var(--ct-fringe) 40%, color-mix(in srgb, var(--ct-fringe) 45%, #000));
+}
+
+.tyt-fx--cortina .ct-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(ellipse 30cqw 38cqh at 50% 50%, rgb(255 236 190 / 34%), rgb(255 236 190 / 10%) 55%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.tyt-fx--cortina .ct-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(ellipse 70% 70% at 50% 48%, transparent 40%, rgb(0 0 0 / 45%));
+  pointer-events: none;
+}

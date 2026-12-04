@@ -1,0 +1,224 @@
+/* Barco navegando. */
+
+.tyt-fx--barco {
+  --bt-size: 46cqh;
+  --bt-roll: 2.4deg;
+  --bt-bob: 1.1cqh;
+  background: #000;
+}
+
+.tyt-fx--barco .bt-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tyt-fx--barco .bt-sky {
+  position: absolute;
+  inset: 0 0 40%;
+  background: linear-gradient(var(--bt-sky0), var(--bt-sky1) 62%, var(--bt-sky2));
+}
+
+.tyt-fx--barco .bt-stars {
+  height: 60%;
+  animation: bt-twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes bt-twinkle {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+.tyt-fx--barco .bt-orb {
+  position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #fff, var(--bt-orb) 55%);
+  box-shadow: 0 0 calc(var(--r) * 1.4) calc(var(--r) * 0.4) color-mix(in srgb, var(--bt-glow) 60%, transparent), 0 0 calc(var(--r) * 6) calc(var(--r) * 2) color-mix(in srgb, var(--bt-glow) 25%, transparent);
+}
+
+.tyt-fx--barco.bt-sky-noite .bt-orb {
+  background: radial-gradient(circle at 38% 38%, #fffdf2, #e8e2c8 60%, #cfc6a6);
+  box-shadow: 0 0 calc(var(--r) * 1.2) calc(var(--r) * 0.2) rgb(220 230 255 / 45%), 0 0 calc(var(--r) * 5) calc(var(--r) * 1.4) rgb(140 170 255 / 18%);
+}
+
+.tyt-fx--barco .bt-cloud {
+  position: absolute;
+  left: 100%;
+  width: var(--w);
+  height: calc(var(--w) * 0.34);
+  background:
+    radial-gradient(ellipse 34% 60% at 30% 60%, rgb(255 255 255 / 85%), transparent 70%),
+    radial-gradient(ellipse 30% 70% at 55% 45%, rgb(255 255 255 / 90%), transparent 70%),
+    radial-gradient(ellipse 30% 55% at 76% 62%, rgb(255 255 255 / 80%), transparent 70%);
+  filter: blur(0.8cqh);
+  opacity: 0.85;
+  animation: bt-cloud 100s linear infinite;
+}
+
+.tyt-fx--barco.bt-sky-poente .bt-cloud { filter: blur(0.8cqh) sepia(0.6) hue-rotate(-30deg) saturate(2.2) brightness(0.95); opacity: 0.6; }
+.tyt-fx--barco.bt-sky-noite .bt-cloud { filter: blur(1cqh) brightness(0.32) saturate(0.4); opacity: 0.55; }
+.tyt-fx--barco.bt-sky-tempestade .bt-cloud { filter: blur(1.4cqh) brightness(0.28); opacity: 0.95; }
+
+@keyframes bt-cloud {
+  to { transform: translateX(calc(-100cqw - 100%)); }
+}
+
+.tyt-fx--barco .bt-gull {
+  position: absolute;
+  left: -6%;
+  width: 3.4cqh;
+  animation: bt-gull 30s linear infinite;
+}
+
+@keyframes bt-gull {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(56cqw, -3cqh); }
+  100% { transform: translate(112cqw, 1cqh); }
+}
+
+.tyt-fx--barco .bt-gull-svg {
+  display: block;
+  width: 100%;
+  stroke: rgb(30 25 30 / 75%);
+  animation: bt-flap 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes bt-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.5); }
+}
+
+.tyt-fx--barco .bt-sea {
+  position: absolute;
+  inset: 55% 0 0;
+}
+
+.tyt-fx--barco .bt-wave {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  animation: bt-roll 30s linear infinite;
+}
+
+.tyt-fx--barco .bt-wave-in {
+  position: absolute;
+  inset: 0;
+  animation: bt-wave-bob 3s ease-in-out infinite alternate;
+}
+
+.tyt-fx--barco .bt-wave svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes bt-roll {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes bt-wave-bob {
+  from { transform: translateY(-4%); }
+  to { transform: translateY(4%); }
+}
+
+.tyt-fx--barco .bt-ship {
+  position: absolute;
+  left: 38%;
+  top: calc(74cqh - var(--bt-size) * 0.833);
+  height: var(--bt-size);
+  translate: -50% 0;
+}
+
+.tyt-fx--barco .bt-bob {
+  height: 100%;
+  animation: bt-ship-bob 3.4s ease-in-out infinite alternate;
+}
+
+.tyt-fx--barco .bt-rolling {
+  height: 100%;
+  transform-origin: 50% 83%;
+  animation: bt-ship-roll 4.7s ease-in-out infinite alternate;
+}
+
+@keyframes bt-ship-bob {
+  from { transform: translateY(calc(var(--bt-bob) * -1)); }
+  to { transform: translateY(var(--bt-bob)); }
+}
+
+@keyframes bt-ship-roll {
+  from { transform: rotate(calc(var(--bt-roll) * -1)); }
+  to { transform: rotate(var(--bt-roll)); }
+}
+
+.tyt-fx--barco .bt-svg,
+.tyt-fx--barco .bt-img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.tyt-fx--barco.bt-sky-poente .bt-svg,
+.tyt-fx--barco.bt-sky-noite .bt-svg {
+  filter: drop-shadow(0.4cqh -0.3cqh 0.4cqh rgb(255 190 120 / 20%));
+}
+
+.tyt-fx--barco .bt-wake {
+  position: absolute;
+  left: -35%;
+  right: 40%;
+  top: 80%;
+  height: 6%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%));
+  border-radius: 50%;
+  filter: blur(0.6cqh);
+  animation: bt-wake 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes bt-wake {
+  from { opacity: 0.4; transform: scaleX(0.95); }
+  to { opacity: 0.8; transform: scaleX(1.05); }
+}
+
+.tyt-fx--barco .bt-glint {
+  position: absolute;
+  top: 55%;
+  bottom: 0;
+  width: 18cqw;
+  translate: -50% 0;
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--bt-glow) 70%, #fff) 0 0.35cqh, transparent 0.35cqh 1.4cqh);
+  -webkit-mask: radial-gradient(ellipse 50% 100% at 50% 0%, #000 0, transparent 100%);
+  mask: radial-gradient(ellipse 50% 100% at 50% 0%, #000 0, transparent 100%);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  animation: bt-glint 1.8s linear infinite;
+}
+
+@keyframes bt-glint {
+  0% { background-position: 0 0; opacity: 0.35; }
+  50% { opacity: 0.55; }
+  100% { background-position: 0 2.8cqh; opacity: 0.35; }
+}
+
+.tyt-fx--barco .bt-rain,
+.tyt-fx--barco .bt-bolt {
+  mix-blend-mode: screen;
+}
+
+.tyt-fx--barco .bt-flash {
+  position: absolute;
+  inset: 0;
+  background: #dfe9ff;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.tyt-fx--barco .bt-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+}

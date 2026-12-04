@@ -1,0 +1,46 @@
+/* Passagem do tempo. */
+
+.tyt-fx--ciclo {
+  background: #000;
+}
+
+.tyt-fx--ciclo .cy-sky,
+.tyt-fx--ciclo .cy-stars,
+.tyt-fx--ciclo .cy-bodies,
+.tyt-fx--ciclo .cy-land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tyt-fx--ciclo .cy-count {
+  position: absolute;
+  left: 4.5cqw;
+  bottom: 6cqh;
+  z-index: 30;
+  padding: 1.2cqh 2.6cqh;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.8cqh;
+  background: rgb(0 0 0 / 35%);
+  backdrop-filter: blur(4px);
+  color: var(--tyt-text);
+  font-size: 4.6cqh;
+  letter-spacing: 0.08em;
+  animation: tyt-cap-in 800ms ease-out calc(var(--tyt-in) * 0.6) both;
+}
+
+.tyt-fx--ciclo[data-phase="out"] .cy-count {
+  animation: tyt-cap-out calc(var(--tyt-out) * 0.35) ease-in forwards;
+}
+
+.tyt-fx--ciclo .cy-count-num {
+  display: inline-block;
+}
+
+.tyt-fx--ciclo .cy-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+}

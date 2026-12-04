@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Take Your Time — painel fora do Foundry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+  /* os mesmos CSS que o Foundry carrega pelo module.json */
+  for ( const href of ["../styles/core.css", "../styles/panel.css"] ) document.write(`<link rel="stylesheet" href="${href}">`);
+</script>
+<style>
+  html, body { margin: 0; height: 100%; font-family: "Segoe UI", sans-serif; }
+  body { background: repeating-linear-gradient(45deg, #31483a 0 40px, #2b3f33 40px 80px); }
+  .application { position: absolute; display: flex; flex-direction: column; background: #0f0e12; border: 1px solid #000; box-shadow: 0 0 20px #000; color: #eee; }
+  .window-header { height: 30px; display: flex; align-items: center; padding: 0 10px; background: #000; color: #ddd; font-size: 13px; gap: 8px; }
+  .window-content { flex: 1; min-height: 0; }
+  #log { position: fixed; left: 8px; bottom: 8px; color: #fff; font: 12px monospace; z-index: 1; }
+</style>
+<script>
+  /* Foundry de mentira: só o necessário para o painel e o main.mjs */
+  const store = new Map();
+  const reg = new Map();
+  const hooks = new Map();
+  const instances = new Map();
+  window.__errors = [];
+  window.addEventListener("error", e => window.__errors.push(String(e.message)));
+  window.addEventListener("unhandledrejection", e => window.__errors.push(String(e.reason?.stack ?? e.reason)));
+  class ApplicationV2 {
+    static DEFAULT_OPTIONS = {};
+    constructor(options = {}) {
+      this.options = { ...this.constructor.DEFAULT_OPTIONS, ...options, position: { ...(this.constructor.DEFAULT_OPTIONS.position ?? {}), ...(options.position ?? {}) } };
+      this.rendered = false;
+    }
+    get id() { return this.options.id; }
+    async render() {
+      if ( !this.element ) {
+        const el = document.createElement("div");
+        el.className = `application ${(this.options.classes ?? []).join(" ")}`;
+        const p = this.options.position;
+        Object.assign(el.style, { left: `${p.left ?? 20}px`, top: `${p.top ?? 20}px`, width: `${p.width}px`, height: `${p.height}px` });
+        el.innerHTML = `<header class="window-header"><i class="${this.options.window?.icon ?? ""}"></i>${this.options.window?.title ?? ""}</header><section class="window-content"></section>`;
+        document.body.append(el);
+        this.element = el;
+        instances.set(this.id, this);
+      }
+      const result = await this._renderHTML({}, {});
+      this._replaceHTML(result, this.element.querySelector(".window-content"), {});
+      this.rendered = true;
+      await this._onRender({}, {});
+      return this;
+    }
+    _renderHTML() { return null; }
+    _replaceHTML() {}
+    async _onRender() {}
+    async _onClose() {}
+    async close() { await this._onClose({}); this.element?.remove(); this.rendered = false; instances.delete(this.id); }
+    bringToFront() {}
+  }
+  const DialogV2 = {
+    async confirm() { return true; },
+    async prompt(cfg) { return "Favorito de teste"; }
+  };
+  const users = [
+    { id: "gm1", name: "Mestre", active: true, isSelf: true, isGM: true, color: { css: "#e0b04a" } },
+    { id: "p1", name: "Aline", active: true, isSelf: false, isGM: false, color: { css: "#4ab0e0" }, query: async () => true },
+    { id: "p2", name: "Bruno", active: true, isSelf: false, isGM: false, color: { css: "#e04a7a" }, query: async () => true },
+    { id: "p3", name: "Carla", active: false, isSelf: false, isGM: false, color: { css: "#7ae04a" }, query: async () => true }
+  ];
+  users.filter = Array.prototype.filter;
+  users.get = id => users.find(u => u.id === id);
+  users.getName = n => users.find(u => u.name === n);
+  window.foundry = {
+    applications: { api: { ApplicationV2, DialogV2 }, instances, apps: {}, settings: { menus: { FontConfig: { getAvailableFonts: () => ["Signika", "Modesto Condensed", "Amiri", "Bruno Ace"] } } } },
+    utils: { deepClone: o => structuredClone(o), randomID: () => Math.random().toString(36).slice(2, 12) },
+    audio: { AudioHelper: { play: async () => null } }
+  };
+  window.CONFIG = { queries: {}, Wall: { doorSounds: { woodBasic: { label: "Madeira simples", open: "sounds/doors/wood/open.ogg" }, metal: { label: "Metal", open: "sounds/doors/metal/open.ogg" } } }, fontDefinitions: {} };
+  window.Hooks = {
+    once(name, fn) { (hooks.get(name) ?? hooks.set(name, []).get(name)).push(fn); },
+    on(name, fn) { (hooks.get(name) ?? hooks.set(name, []).get(name)).push(fn); },
+    off() {},
+    call(name, ...args) { for ( const fn of hooks.get(name) ?? [] ) fn(...args); }
+  };
+  window.ui = { notifications: { info: m => console.log("info", m), warn: m => console.warn("warn", m), error: m => window.__errors.push(`notif: ${m}`) } };
+  const moduleEntry = {};
+  window.game = {
+    user: users[0],
+    users,
+    i18n: { localize: s => s },
+    modules: { get: () => moduleEntry },
+    keybindings: { register: () => null },
+    settings: {
+      register(ns, key, cfg) { reg.set(`${ns}.${key}`, cfg); if ( !store.has(`${ns}.${key}`) ) store.set(`${ns}.${key}`, structuredClone(cfg.default)); },
+      registerMenu() {},
+      get(ns, key) { if ( !reg.has(`${ns}.${key}`) ) throw new Error(`setting ${key} não registrado`); return structuredClone(store.get(`${ns}.${key}`)); },
+      async set(ns, key, v) { store.set(`${ns}.${key}`, structuredClone(v)); return v; }
+    }
+  };
+</script>
+</head>
+<body>
+<div id="log"></div>
+<script type="module">
+  import "../scripts/main.mjs";
+  const manifest = await (await fetch("../module.json")).json();
+  for ( const href of manifest.styles.filter(h => h.includes("/effects/")) ) {
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = `../${href}`;
+    document.head.append(l);
+  }
+  const q = new URLSearchParams(location.search);
+  Hooks.call("init");
+  const controls = { tokens: { tools: { select: {} } } };
+  Hooks.call("getSceneControlButtons", controls);
+  window.__api = game.modules.get("take-your-time").api;
+  window.__tool = controls.tokens.tools.takeYourTime;
+  const { TakeYourTimePanel } = await import("../scripts/panel.mjs");
+  window.__panel = TakeYourTimePanel.open(q.get("fx"));
+  document.getElementById("log").textContent = `efeitos: ${window.__api.effects.length}`;
+</script>
+</body>
+</html>

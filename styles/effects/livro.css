@@ -1,0 +1,178 @@
+/* Livro de capítulos. */
+
+.tyt-fx--livro {
+  background: #000;
+}
+
+.tyt-fx--livro .lv-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 160cqh;
+  transform-origin: 50% 60%;
+}
+
+.tyt-fx--livro .lv-table {
+  position: absolute;
+  inset: -10%;
+  background:
+    repeating-linear-gradient(88deg, rgb(255 255 255 / 2.5%) 0 0.3cqh, transparent 0.3cqh 3.4cqh),
+    repeating-linear-gradient(92deg, rgb(0 0 0 / 18%) 0 0.2cqh, transparent 0.2cqh 7cqh),
+    linear-gradient(#3b2414, #1d1008);
+}
+
+.tyt-fx--livro .lv-book {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(118cqh, 84cqw);
+  aspect-ratio: 1.5;
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+}
+
+.tyt-fx--livro .lv-cover {
+  position: absolute;
+  inset: -2.4% -2.2%;
+  border-radius: 1.2cqh;
+  background:
+    linear-gradient(90deg, transparent 49%, rgb(0 0 0 / 55%) 50%, transparent 51%),
+    radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--lv-cover) 80%, #fff), var(--lv-cover) 60%);
+  box-shadow: 0 3cqh 6cqh rgb(0 0 0 / 70%), inset 0 0 0 0.4cqh color-mix(in srgb, var(--lv-trim) 70%, transparent);
+}
+
+.tyt-fx--livro .lv-page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: var(--lv-paper);
+}
+
+.tyt-fx--livro .lv-page--left {
+  left: 0;
+  border-radius: 0.6cqh 0 0 0.6cqh;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lv-paper) 85%, #000), var(--lv-paper) 12%, var(--lv-paper) 80%, color-mix(in srgb, var(--lv-paper) 60%, #3a2410));
+  box-shadow: -0.3cqh 0 0 color-mix(in srgb, var(--lv-paper) 70%, #000), -0.6cqh 0 0 color-mix(in srgb, var(--lv-paper) 80%, #000);
+}
+
+.tyt-fx--livro .lv-page--right {
+  right: 0;
+  border-radius: 0 0.6cqh 0.6cqh 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lv-paper) 60%, #3a2410), var(--lv-paper) 20%, var(--lv-paper) 88%, color-mix(in srgb, var(--lv-paper) 85%, #000));
+  box-shadow: 0.3cqh 0 0 color-mix(in srgb, var(--lv-paper) 70%, #000), 0.6cqh 0 0 color-mix(in srgb, var(--lv-paper) 80%, #000);
+}
+
+.tyt-fx--livro .lv-lines {
+  position: absolute;
+  inset: 12% 14% 12% 14%;
+  background: repeating-linear-gradient(transparent 0 2.6cqh, rgb(60 35 15 / 28%) 2.6cqh 2.85cqh, transparent 2.85cqh 3.6cqh);
+  -webkit-mask: linear-gradient(90deg, #000 70%, transparent);
+  mask: linear-gradient(90deg, #000 70%, transparent);
+}
+
+.tyt-fx--livro .lv-lines--short {
+  inset: auto 16% 9% 16%;
+  height: 16%;
+  opacity: 0.7;
+}
+
+.tyt-fx--livro .lv-ornament {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  translate: -50% -50%;
+  color: color-mix(in srgb, var(--lv-trim) 70%, #3a2410);
+  background: var(--lv-paper);
+  border-radius: 50%;
+  padding: 2%;
+}
+
+.tyt-fx--livro .lv-content {
+  position: absolute;
+  inset: 12% 10% 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqh;
+  text-align: center;
+  color: var(--tyt-text);
+}
+
+.tyt-fx--livro .lv-title {
+  font-size: 7.2cqh;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.tyt-fx--livro .lv-dropcap {
+  display: inline-block;
+  margin-right: 0.04em;
+  font-size: 1.5em;
+  line-height: 0.8;
+  color: color-mix(in srgb, var(--lv-trim) 55%, #7a1a10);
+  text-shadow: 0.06em 0.06em 0 rgb(0 0 0 / 15%);
+}
+
+.tyt-fx--livro .lv-rule {
+  width: 40%;
+  color: color-mix(in srgb, var(--lv-trim) 60%, #3a2410);
+}
+
+.tyt-fx--livro .lv-sub {
+  font-size: 3.4cqh;
+  font-style: italic;
+  opacity: 0.85;
+  text-wrap: balance;
+}
+
+.tyt-fx--livro .lv-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.tyt-fx--livro .lv-leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background:
+    repeating-linear-gradient(transparent 0 2.6cqh, rgb(60 35 15 / 22%) 2.6cqh 2.85cqh, transparent 2.85cqh 3.6cqh) 14% 12% / 72% 76% no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--lv-paper) 70%, #3a2410), var(--lv-paper) 18%, var(--lv-paper));
+  border-radius: 0 0.6cqh 0.6cqh 0;
+}
+
+.tyt-fx--livro .lv-leaf-back {
+  transform: rotateY(180deg);
+  border-radius: 0.6cqh 0 0 0.6cqh;
+  background:
+    repeating-linear-gradient(transparent 0 2.6cqh, rgb(60 35 15 / 22%) 2.6cqh 2.85cqh, transparent 2.85cqh 3.6cqh) 14% 12% / 72% 76% no-repeat,
+    linear-gradient(270deg, color-mix(in srgb, var(--lv-paper) 70%, #3a2410), var(--lv-paper) 18%, var(--lv-paper));
+}
+
+.tyt-fx--livro .lv-candle {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 82% 18%, rgb(255 190 100 / 28%), transparent 70%);
+  mix-blend-mode: screen;
+  animation: lv-flicker 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes lv-flicker {
+  0% { filter: brightness(1); }
+  40% { filter: brightness(0.8); }
+  100% { filter: brightness(1.12); }
+}
+
+.tyt-fx--livro .lv-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 45%, rgb(0 0 0 / 75%));
+}

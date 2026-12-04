@@ -1,0 +1,144 @@
+/* Fogueira de acampamento. */
+
+.tyt-fx--fogueira {
+  --fg-glow: #ff8a2a;
+  --fg-flick: 1;
+  background: #000;
+}
+
+.tyt-fx--fogueira .fg-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 78%;
+}
+
+.tyt-fx--fogueira .fg-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#01030a, #07102a 55%, #16203c 72%, #1c1a26);
+}
+
+.tyt-fx--fogueira.fg-deserto .fg-sky {
+  background: linear-gradient(#03020c, #140c2c 50%, #3a2340 70%, #4a2a34);
+}
+
+.tyt-fx--fogueira.fg-neve .fg-sky {
+  background: linear-gradient(#020612, #0d1a38 55%, #22365e 72%, #2c3e62);
+}
+
+.tyt-fx--fogueira .fg-stars {
+  animation: fg-twinkle 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes fg-twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.tyt-fx--fogueira .fg-moon {
+  position: absolute;
+  left: 78%;
+  top: 15%;
+  width: 9cqh;
+  height: 9cqh;
+  border-radius: 50%;
+  box-shadow: inset 2.4cqh -1cqh 0 0 #f1ecd6, 0 0 5cqh rgb(200 215 255 / 12%);
+  rotate: -18deg;
+}
+
+.tyt-fx--fogueira .fg-land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* luz quente no chão e no que está em volta */
+.tyt-fx--fogueira .fg-glow {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  width: 150cqh;
+  height: 62cqh;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--fg-glow) 55%, transparent), color-mix(in srgb, var(--fg-glow) 16%, transparent) 45%, transparent);
+  mix-blend-mode: screen;
+  opacity: var(--fg-flick);
+}
+
+.tyt-fx--fogueira .fg-camp {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  width: 100cqh;
+  height: 0;
+  translate: -50% 0;
+}
+
+.tyt-fx--fogueira .fg-defs {
+  position: absolute;
+}
+
+.tyt-fx--fogueira .fg-tent {
+  position: absolute;
+  left: calc(50% - 47cqh);
+  bottom: 3.5cqh;
+  width: 33cqh;
+  filter: drop-shadow(0 0 1.4cqh rgb(0 0 0 / 60%));
+}
+
+.tyt-fx--fogueira .fg-tent-lit {
+  opacity: calc(0.18 + var(--fg-flick) * 0.12);
+}
+
+.tyt-fx--fogueira .fg-figure {
+  position: absolute;
+  bottom: -2.2cqh;
+  width: calc(13cqh * var(--s, 1));
+  translate: -50% 0;
+  overflow: visible;
+  filter: drop-shadow(0.35cqh 0 0.5cqh color-mix(in srgb, var(--fg-glow) 45%, transparent));
+}
+
+.tyt-fx--fogueira .fg-figure.is-flipped {
+  transform: scaleX(-1);
+}
+
+.tyt-fx--fogueira .fg-figure.is-back {
+  bottom: 3cqh;
+  filter: brightness(0.75) drop-shadow(0.3cqh 0 0.4cqh color-mix(in srgb, var(--fg-glow) 35%, transparent));
+}
+
+.tyt-fx--fogueira .fg-logs {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 22cqh;
+  translate: -50% -62%;
+}
+
+.tyt-fx--fogueira .fg-fire,
+.tyt-fx--fogueira .fg-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tyt-fx--fogueira .fg-fire {
+  mix-blend-mode: screen;
+}
+
+.tyt-fx--fogueira .fg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 70% at 50% 68%, transparent 45%, rgb(0 0 0 / 72%));
+}
+
+.tyt-fx--fogueira .fg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+}

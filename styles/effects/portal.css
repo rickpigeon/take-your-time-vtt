@@ -1,0 +1,173 @@
+/* Portal dimensional. */
+
+.tyt-fx--portal {
+  --po-a: #b44dff;
+  --po-b: #3a0ca3;
+  --po-c: #f1d1ff;
+  --po-bg: #07020f;
+  background: var(--po-bg);
+  animation: po-fade-in calc(var(--tyt-in) * 0.4) ease-out both;
+}
+
+@keyframes po-fade-in {
+  from { opacity: 0; }
+}
+
+.tyt-fx--portal .po-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--po-b) 40%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 50%, transparent 40%, rgb(0 0 0 / 70%) 100%);
+}
+
+.tyt-fx--portal .po-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.tyt-fx--portal .po-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160cqh;
+  height: 160cqh;
+  translate: -50% -50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--po-a) 42%, transparent) 0, color-mix(in srgb, var(--po-b) 25%, transparent) 25%, transparent 55%);
+  animation: po-pulse 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes po-pulse {
+  from { opacity: 0.75; scale: 0.96; }
+  to { opacity: 1; scale: 1.04; }
+}
+
+.tyt-fx--portal .po-gate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62cqh;
+  height: 62cqh;
+  margin: -31cqh 0 0 -31cqh;
+}
+
+.tyt-fx--portal.po-frame-fenda .po-gate {
+  width: 30cqh;
+  height: 74cqh;
+  margin: -37cqh 0 0 -15cqh;
+}
+
+.tyt-fx--portal.po-frame-arco .po-gate {
+  width: 54cqh;
+  height: 72cqh;
+  margin: -34cqh 0 0 -27cqh;
+}
+
+.tyt-fx--portal .po-disc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--po-c) 0, var(--po-a) 9%, var(--po-b) 40%, #05010a 82%);
+  box-shadow: 0 0 7cqh 1.5cqh color-mix(in srgb, var(--po-a) 75%, transparent);
+  animation: po-wobble 3.1s ease-in-out infinite alternate;
+}
+
+.tyt-fx--portal.po-frame-arco .po-disc {
+  border-radius: 27cqh 27cqh 0 0 / 27cqh 27cqh 0 0;
+  animation: none;
+}
+
+.tyt-fx--portal.po-frame-fenda .po-disc {
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.tyt-fx--portal.po-frame-fenda .po-gate {
+  filter: drop-shadow(0 0 2.5cqh var(--po-a)) drop-shadow(0 0 6cqh var(--po-b));
+}
+
+@keyframes po-wobble {
+  from { scale: 1 1; }
+  to { scale: 1.025 0.985; }
+}
+
+.tyt-fx--portal .po-arms {
+  mix-blend-mode: screen;
+}
+
+.tyt-fx--portal .po-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  height: 22%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, var(--po-c) 25%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: po-pulse 1.3s ease-in-out infinite alternate;
+}
+
+.tyt-fx--portal .po-rim {
+  position: absolute;
+  inset: -1.3cqh;
+  border: 1.3cqh solid color-mix(in srgb, var(--po-c) 55%, var(--po-a));
+  border-radius: 50%;
+  box-shadow: 0 0 3.5cqh var(--po-a), inset 0 0 3.5cqh var(--po-a);
+  animation: po-pulse 1.7s ease-in-out infinite alternate;
+}
+
+.tyt-fx--portal.po-frame-arco .po-rim {
+  border-radius: 28.3cqh 28.3cqh 0 0 / 28.3cqh 28.3cqh 0 0;
+  border-bottom: 0;
+  opacity: 0.6;
+}
+
+.tyt-fx--portal .po-runes {
+  position: absolute;
+  left: -14%;
+  top: -14%;
+  width: 128%;
+  height: 128%;
+  color: var(--po-c);
+  filter: drop-shadow(0 0 0.8cqh var(--po-a));
+  animation: tyt-po-spin 46s linear infinite;
+}
+
+.tyt-fx--portal .po-ring-line { fill: none; stroke: currentColor; stroke-width: 0.8; opacity: 0.55; }
+.tyt-fx--portal .po-ring-dash { fill: none; stroke: var(--po-a); stroke-width: 1.6; stroke-dasharray: 2 6; }
+.tyt-fx--portal .po-glyphs path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+
+@keyframes tyt-po-spin {
+  to { rotate: 360deg; }
+}
+
+.tyt-fx--portal .po-arch {
+  position: absolute;
+  left: calc(27cqh - 34.4cqh);
+  top: calc(27cqh - 34.4cqh);
+  width: 68.8cqh;
+  height: 68.8cqh;
+  filter: drop-shadow(0 1cqh 1.5cqh rgb(0 0 0 / 80%));
+}
+
+.tyt-fx--portal .po-crack {
+  fill: none;
+  stroke: var(--po-c);
+  stroke-width: 0.9;
+  filter: drop-shadow(0 0 0.6cqh var(--po-a));
+  animation: po-pulse 1.9s ease-in-out infinite alternate;
+}
+
+.tyt-fx--portal .po-particles {
+  pointer-events: none;
+}
+
+.tyt-fx--portal .po-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--po-c);
+  opacity: 0;
+}

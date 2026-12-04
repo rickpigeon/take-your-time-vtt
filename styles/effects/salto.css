@@ -1,0 +1,126 @@
+/* Salto no hiperespaço. */
+
+.tyt-fx--salto {
+  --sj-a: #4fc3ff;
+  --sj-b: #b45cff;
+  --nv-engine: #7fe0ff;
+  --sj-size: 30cqh;
+  background: #01030a;
+  animation: sj-in calc(var(--tyt-in) * 0.3) ease-out both;
+}
+
+@keyframes sj-in {
+  from { opacity: 0; }
+}
+
+.tyt-fx--salto .sj-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 47%, color-mix(in srgb, var(--sj-b) 16%, transparent), transparent 62%), #01030a;
+}
+
+.tyt-fx--salto .sj-cam {
+  position: absolute;
+  inset: -6%;
+}
+
+.tyt-fx--salto .sj-cam.is-rolling {
+  animation: sj-roll 16s ease-in-out infinite alternate;
+}
+
+@keyframes sj-roll {
+  from { transform: rotate(-3deg) scale(1.02); }
+  to { transform: rotate(3deg) scale(1.06); }
+}
+
+.tyt-fx--salto .sj-glow {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 80cqh;
+  height: 80cqh;
+  translate: -50% -50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sj-a) 55%, #fff) 0, color-mix(in srgb, var(--sj-a) 28%, transparent) 10%, transparent 48%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 900ms;
+}
+
+.tyt-fx--salto.sj-warp .sj-glow {
+  opacity: 1;
+  animation: sj-throb 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes sj-throb {
+  from { scale: 0.94; }
+  to { scale: 1.06; }
+}
+
+.tyt-fx--salto .sj-ship {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  height: var(--sj-size);
+  translate: -50% -50%;
+}
+
+.tyt-fx--salto .sj-sway {
+  position: relative;
+  height: 100%;
+  animation: sj-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes sj-sway {
+  0% { transform: translate(-3cqh, -1cqh) rotate(-4deg); }
+  50% { transform: translate(1cqh, 1.5cqh) rotate(1deg); }
+  100% { transform: translate(3cqh, -0.6cqh) rotate(4deg); }
+}
+
+.tyt-fx--salto .sj-svg,
+.tyt-fx--salto .sj-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 0 2cqh color-mix(in srgb, var(--sj-a) 45%, transparent));
+}
+
+.tyt-fx--salto .nv-eng {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sj-eng 120ms steps(2) infinite alternate;
+}
+
+@keyframes sj-eng {
+  from { transform: scale(0.88); opacity: 0.85; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+
+.tyt-fx--salto .nv-nav {
+  animation: sj-blink 1.2s steps(1) infinite;
+}
+
+@keyframes sj-blink {
+  0% { opacity: 1; }
+  30% { opacity: 0.1; }
+}
+
+.tyt-fx--salto .sj-trail {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 48%;
+  height: 50%;
+  background: radial-gradient(ellipse 50% 40% at 50% 30%, var(--nv-engine), transparent 70%);
+  mix-blend-mode: screen;
+  filter: blur(1.5cqh);
+  opacity: 0.55;
+}
+
+.tyt-fx--salto .sj-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 47%, #fff, color-mix(in srgb, var(--sj-a) 65%, #fff) 40%, var(--sj-a));
+  opacity: 0;
+}

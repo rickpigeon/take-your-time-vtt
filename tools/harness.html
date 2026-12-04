@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Take Your Time — teste fora do Foundry</title>
+<link rel="stylesheet" href="../styles/core.css">
+<link rel="stylesheet" href="../styles/panel.css">
+<link id="fxcss" rel="stylesheet" href="../styles/effects/take-your-time.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #2b3a2f; font-family: Segoe UI, sans-serif; }
+  body { background: repeating-linear-gradient(45deg, #31483a 0 40px, #2b3f33 40px 80px); }
+  #mini { position: absolute; left: 20px; top: 20px; width: 480px; aspect-ratio: 16/9; background: #111; }
+  #log { position: fixed; left: 8px; bottom: 8px; color: #fff; font: 12px monospace; z-index: 1; }
+</style>
+</head>
+<body>
+<div id="log"></div>
+<script type="module">
+  import { EFFECTS } from "../scripts/effects/index.mjs";
+  import { play } from "../scripts/core.mjs";
+  const q = new URLSearchParams(location.search);
+  const fx = q.get("fx") ?? "take-your-time";
+  const opts = JSON.parse(q.get("o") ?? "{}");
+  // carrega o CSS de todos os efeitos
+  document.getElementById("fxcss").remove();
+  for ( const e of EFFECTS ) {
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = `../styles/effects/${e.id}.css`;
+    document.head.append(l);
+  }
+  window.__errors = [];
+  window.addEventListener("error", e => window.__errors.push(String(e.message)));
+  await new Promise(r => setTimeout(r, 150));
+  const container = q.get("mini") ? document.getElementById("mini") ?? (() => { const d = document.createElement("div"); d.id = "mini"; document.body.append(d); return d; })() : null;
+  if ( q.get("mini") && !document.getElementById("mini") ) {}
+  try {
+    window.__run = await play(fx, opts, { container: q.get("mini") ? (() => { const d = document.createElement("div"); d.id = "mini"; document.body.append(d); return d; })() : null, preview: !!q.get("mini"), seed: Number(q.get("seed") ?? 12345) });
+    document.getElementById("log").textContent = `${fx} ${JSON.stringify(window.__run.t)}`;
+  } catch ( err ) {
+    window.__errors.push(String(err.stack ?? err));
+    document.getElementById("log").textContent = String(err);
+  }
+</script>
+</body>
+</html>

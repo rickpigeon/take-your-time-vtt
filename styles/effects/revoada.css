@@ -1,0 +1,14 @@
+/* Revoada. */
+
+.tyt-fx--revoada .rv-cover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.tyt-fx--revoada .rv-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

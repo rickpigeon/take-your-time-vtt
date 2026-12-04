@@ -1,12 +1,45 @@
 {
   "id": "take-your-time",
-  "title": "Take Your Time (tela de loading)",
-  "description": "Tela de loading animada que aparece ao mesmo tempo para todos os jogadores conectados por alguns segundos e depois some. Disparada por macro.",
-  "version": "1.0.0",
-  "compatibility": { "minimum": "14", "verified": "14" },
-  "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/take-your-time.css"],
-  "url": "https://github.com/grax-arc/take-your-time",
-  "manifest": "https://github.com/grax-arc/take-your-time/releases/latest/download/module.json",
-  "download": "https://github.com/grax-arc/take-your-time/releases/download/v1.0.0/module.zip"
+  "title": "Take Your Time: telas de transição",
+  "description": "Telas de transição em tela cheia para todos os jogadores ao mesmo tempo: porta rangendo, portal, nave, salto no hiperespaço, barco, barco voador, mapa de viagem, fogueira, ampulheta, passagem do tempo, clima, névoa, revoada, cortina, tinta, mosaico, livro e mais. Só o mestre dispara, pelo painel com prévia ao vivo; tudo é editável, inclusive a duração e o ritmo da entrada e da saída.",
+  "version": "2.0.0",
+  "authors": [
+    {
+      "name": "rickpigeon"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/core.css",
+    "styles/panel.css",
+    "styles/effects/ampulheta.css",
+    "styles/effects/barco.css",
+    "styles/effects/ciclo.css",
+    "styles/effects/clima.css",
+    "styles/effects/corredor.css",
+    "styles/effects/cortina.css",
+    "styles/effects/dirigivel.css",
+    "styles/effects/fogueira.css",
+    "styles/effects/livro.css",
+    "styles/effects/mapa.css",
+    "styles/effects/mosaico.css",
+    "styles/effects/nanquim.css",
+    "styles/effects/nave.css",
+    "styles/effects/nevoa.css",
+    "styles/effects/porta.css",
+    "styles/effects/portal.css",
+    "styles/effects/revoada.css",
+    "styles/effects/salto.css",
+    "styles/effects/sinal.css",
+    "styles/effects/take-your-time.css"
+  ],
+  "url": "https://github.com/rickpigeon/take-your-time-vtt",
+  "manifest": "https://github.com/rickpigeon/take-your-time-vtt/releases/latest/download/module.json",
+  "download": "https://github.com/rickpigeon/take-your-time-vtt/releases/latest/download/module.zip"
 }
