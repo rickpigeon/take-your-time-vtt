@@ -105,6 +105,9 @@ export class TakeYourTimePanel extends ApplicationV2 {
     this.root.addEventListener("change", ev => this.onInput(ev, true));
     this.onUsers = () => this.renderRecipients();
     Hooks.on("userConnected", this.onUsers);
+    /* a lista de cenas acompanha cenas criadas, renomeadas, ativadas ou apagadas */
+    this.onScenes = () => this.refreshScenes();
+    this.sceneHooks = ["createScene", "updateScene", "deleteScene"].map(name => [name, Hooks.on(name, this.onScenes)]);
     this.renderList();
     this.select(this.fxId, { force: true });
   }
@@ -113,6 +116,7 @@ export class TakeYourTimePanel extends ApplicationV2 {
     this.stopPreview();
     clearTimeout(this.restartTimer);
     if ( this.onUsers ) Hooks.off("userConnected", this.onUsers);
+    for ( const [name, id] of this.sceneHooks ?? [] ) Hooks.off(name, id);
     flushConfigs();
     return super._onClose(options);
   }
@@ -142,6 +146,7 @@ export class TakeYourTimePanel extends ApplicationV2 {
             <div class="tp-recipients">
               <div class="tp-label">Quem vê</div>
               <div class="tp-chips" data-role="recipients"></div>
+              <p class="tp-scene-note" data-role="scene-note" hidden></p>
             </div>
             <div class="tp-actions">
               <button type="button" class="tp-btn" data-action="me"><i class="fa-solid fa-eye"></i> Prévia só para mim</button>
@@ -312,6 +317,8 @@ export class TakeYourTimePanel extends ApplicationV2 {
     dim("somRepetir", !v.som);
     dim("volume", !v.som);
     dim("duracao", false);
+    dim("cenaQuando", !v.cena);
+    this.renderSceneNote();
     /* cor automática: o seletor apagado mostra a cor que o efeito vai usar agora */
     for ( const f of fieldsOf(this.fx) ) {
       if ( f.type !== "color" || !f.optional || v[f.key] ) continue;
@@ -320,6 +327,40 @@ export class TakeYourTimePanel extends ApplicationV2 {
     }
     const durHint = this.root.querySelector(`.tp-field[data-field="duracao"] .tp-field-label`);
     if ( durHint ) durHint.dataset.note = v.ateEncerrar ? "vale só para a prévia" : "";
+  }
+
+  /** Aviso perto dos botões: para onde todos vão ao mostrar a tela. */
+  renderSceneNote() {
+    const note = this.$("scene-note");
+    if ( !note ) return;
+    const v = this.values[this.fxId] ?? {};
+    const field = fieldsOf(this.fx).find(f => f.key === "cena");
+    const known = v.cena && field && Object.hasOwn(choicesOf(field), v.cena);
+    note.hidden = !known;
+    if ( !known ) return;
+    const name = globalThis.game?.scenes?.get(v.cena)?.name || choicesOf(field)[v.cena];
+    const when = v.cenaQuando === "depois" ? "depois que a tela sumir" : "enquanto a tela cobre tudo";
+    note.innerHTML = `<i class="fa-solid fa-map-location-dot"></i> <span></span>`;
+    note.querySelector("span").textContent = `“Mostrar para todos” leva todos para a cena “${name}”, ${when}.`;
+  }
+
+  /** Refaz as opções do campo de cena sem redesenhar o formulário (e esquece cena apagada). */
+  refreshScenes() {
+    const fx = this.fx;
+    const field = fieldsOf(fx).find(f => f.key === "cena");
+    const select = this.root?.querySelector(`select[data-key="cena"]`);
+    if ( !field || !select ) return;
+    const v = this.values[this.fxId];
+    const choices = choicesOf(field);
+    select.innerHTML = Object.entries(choices).map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("");
+    if ( Object.hasOwn(choices, v.cena) ) {
+      select.value = v.cena;
+      this.renderSceneNote();
+    }
+    else {
+      select.value = "";
+      this.setValue("cena", "", 100);
+    }
   }
 
   renderTiming() {

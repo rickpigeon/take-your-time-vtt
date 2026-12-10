@@ -9,6 +9,8 @@ export const env = {
   doorSound: null,
   /** () => { chave: rótulo } dos sons de porta do Foundry (CONFIG.Wall.doorSounds) */
   doorSoundChoices: () => ({}),
+  /** () => { id: nome } das cenas do mundo, para o campo "Levar todos para a cena" */
+  sceneChoices: () => ({}),
   isGM: () => false,
   /** chamado pelo botão de encerrar que aparece só para o mestre */
   onGMStop: null,

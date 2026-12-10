@@ -293,6 +293,28 @@
   font-style: italic;
 }
 
+.tyt-panel .tp-scene-note {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  margin: 8px 0 0;
+  padding: 6px 9px;
+  border-left: 3px solid var(--tp-accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tp-accent) 12%, transparent);
+  color: var(--tp-text);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.tyt-panel .tp-scene-note[hidden] {
+  display: none;
+}
+
+.tyt-panel .tp-scene-note i {
+  color: var(--tp-accent);
+}
+
 .tyt-panel .tp-actions {
   display: flex;
   flex-wrap: wrap;

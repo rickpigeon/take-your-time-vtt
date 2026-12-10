@@ -73,6 +73,28 @@ function doorSoundChoices() {
   return out;
 }
 
+/* ---------- cenas ---------- */
+
+/** Cenas do mundo em ordem alfabética, para o campo "Levar todos para a cena". */
+function sceneChoices() {
+  const scenes = [...(game.scenes?.contents ?? [])];
+  scenes.sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? ""), "pt-BR"));
+  const out = {};
+  for ( const s of scenes ) {
+    const name = s.name || s.id;
+    out[s.id] = s.active ? `${name} (ativa agora)` : name;
+  }
+  return out;
+}
+
+/** Aceita id, nome ou o próprio documento da cena. */
+function sceneIdFrom(x) {
+  if ( !x ) return "";
+  if ( typeof x === "object" ) return game.scenes.get(x.id)?.id ?? "";
+  const s = String(x);
+  return game.scenes.get(s)?.id ?? game.scenes.getName(s)?.id ?? "";
+}
+
 /* ---------- API para macros ---------- */
 
 /** Converte as opções da macro antiga (v1) para o efeito clássico. */
@@ -106,14 +128,20 @@ const api = {
   /**
    * Mostra uma tela para todos (só o mestre).
    * @param {string} efeito    id do efeito (veja api.effects)
-   * @param {object} opcoes    campos do efeito; o que faltar usa o que está salvo no painel, depois o padrão
+   * @param {object} opcoes    campos do efeito; o que faltar usa o que está salvo no painel, depois o padrão.
+   *                           cena: nome, id ou Scene para levar todos até ela; cenaQuando: "coberta" | "depois"
    * @param {object} [extra]   { para: ["Nome" | id | User], mestre: true }
    */
   async play(efeito = "take-your-time", opcoes = {}, { para = null, mestre = true } = {}) {
     const fx = getEffect(efeito);
     if ( !fx ) throw new Error(`${MODULE_TITLE}: efeito desconhecido "${efeito}". Veja api.effects.`);
     const saved = game.settings.get(MODULE_ID, "configs")?.[efeito] ?? {};
-    return showForAll(efeito, { ...saved, ...opcoes }, { users: usersFrom(para), includeSelf: mestre });
+    const values = { ...saved, ...opcoes };
+    if ( opcoes?.cena ) {
+      values.cena = sceneIdFrom(opcoes.cena);
+      if ( !values.cena ) throw new Error(`${MODULE_TITLE}: cena "${opcoes.cena?.name ?? opcoes.cena}" não encontrada.`);
+    }
+    return showForAll(efeito, values, { users: usersFrom(para), includeSelf: mestre });
   },
   /** Mostra só para quem chamou (prévia em tela cheia). */
   preview(efeito = "take-your-time", opcoes = {}) {
@@ -139,6 +167,7 @@ Hooks.once("init", () => {
     playSound,
     doorSound,
     doorSoundChoices,
+    sceneChoices,
     isGM,
     onGMStop: () => stopForAll(),
     resolvePath: p => p

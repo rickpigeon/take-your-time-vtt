@@ -6,12 +6,20 @@
  * Cada efeito declara os próprios campos (seção "efeito") e herda COMMON_FIELDS,
  * podendo esconder alguns (fx.omit) e trocar os padrões (fx.defaults).
  */
+import { env } from "./env.mjs";
 
 export const SECTIONS = Object.freeze({
   efeito: "Efeito",
   texto: "Texto",
   tempo: "Tempo",
-  som: "Som"
+  som: "Som",
+  cena: "Cena"
+});
+
+/** Quando a troca de cena acontece. */
+export const SCENE_WHEN = Object.freeze({
+  coberta: "Por trás da tela",
+  depois: "Depois que a tela sumir"
 });
 
 export const POSITIONS = Object.freeze({
@@ -56,7 +64,16 @@ export const COMMON_FIELDS = Object.freeze([
   { key: "barra", type: "boolean", label: "Barra de progresso no rodapé", section: "tempo", default: false },
   { key: "som", type: "audio", label: "Som (arquivo ou URL)", max: 2048, section: "som", default: "" },
   { key: "somRepetir", type: "boolean", label: "Repetir o som até a tela sumir", section: "som", default: false },
-  { key: "volume", type: "number", label: "Volume", min: 0, max: 1, step: 0.05, section: "som", default: 0.6 }
+  { key: "volume", type: "number", label: "Volume", min: 0, max: 1, step: 0.05, section: "som", default: 0.6 },
+  {
+    key: "cena", type: "select", label: "Levar todos para a cena", section: "cena", default: "",
+    choices: () => ({ "": "Não trocar de cena", ...env.sceneChoices() }),
+    hint: "A cena é ativada como no menu de cenas: todos os conectados vão para ela, até quem não vê a tela. A escolha vale até você fechar o painel; os favoritos guardam a cena."
+  },
+  {
+    key: "cenaQuando", type: "select", label: "Quando trocar", choices: SCENE_WHEN, section: "cena", default: "coberta",
+    hint: "Por trás da tela: a troca acontece com a tela cobrindo tudo, e a saída espera a cena nova carregar em cada computador. Quando a tela some, todos já estão nela."
+  }
 ]);
 
 const fieldCache = new WeakMap();

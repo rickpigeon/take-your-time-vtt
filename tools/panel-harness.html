@@ -62,8 +62,8 @@
   };
   const users = [
     { id: "gm1", name: "Mestre", active: true, isSelf: true, isGM: true, color: { css: "#e0b04a" } },
-    { id: "p1", name: "Aline", active: true, isSelf: false, isGM: false, color: { css: "#4ab0e0" }, query: async () => true },
-    { id: "p2", name: "Bruno", active: true, isSelf: false, isGM: false, color: { css: "#e04a7a" }, query: async () => true },
+    { id: "p1", name: "Aline", active: true, isSelf: false, isGM: false, viewedScene: "scnTaverna000001", color: { css: "#4ab0e0" }, async query(name, data) { __log.push(`query Aline ${name}${data.scene ? ` cena=${data.scene}` : ""}`); return true; } },
+    { id: "p2", name: "Bruno", active: true, isSelf: false, isGM: false, viewedScene: "scnAbismo0000003", color: { css: "#e04a7a" }, async query(name, data) { __log.push(`query Bruno ${name}${data.scene ? ` cena=${data.scene}` : ""}`); return true; } },
     { id: "p3", name: "Carla", active: false, isSelf: false, isGM: false, color: { css: "#7ae04a" }, query: async () => true }
   ];
   users.filter = Array.prototype.filter;
@@ -75,17 +75,50 @@
     audio: { AudioHelper: { play: async () => null } }
   };
   window.CONFIG = { queries: {}, Wall: { doorSounds: { woodBasic: { label: "Madeira simples", open: "sounds/doors/wood/open.ogg" }, metal: { label: "Metal", open: "sounds/doors/metal/open.ogg" } } }, fontDefinitions: {} };
+  let hookSeq = 0;
   window.Hooks = {
-    once(name, fn) { (hooks.get(name) ?? hooks.set(name, []).get(name)).push(fn); },
-    on(name, fn) { (hooks.get(name) ?? hooks.set(name, []).get(name)).push(fn); },
-    off() {},
-    call(name, ...args) { for ( const fn of hooks.get(name) ?? [] ) fn(...args); }
+    once(name, fn) { return Hooks.on(name, fn); },
+    on(name, fn) { const id = ++hookSeq; (hooks.get(name) ?? hooks.set(name, []).get(name)).push({ id, fn }); return id; },
+    off(name, ref) { const list = hooks.get(name) ?? []; const i = list.findIndex(h => h.id === ref || h.fn === ref); if ( i >= 0 ) list.splice(i, 1); },
+    call(name, ...args) { for ( const h of [...(hooks.get(name) ?? [])] ) h.fn(...args); },
+    callAll(name, ...args) { Hooks.call(name, ...args); },
+    count: name => (hooks.get(name) ?? []).length
   };
+  /* cenas e canvas de mentira: desenhar uma cena leva CANVAS_MS */
+  window.__log = [];
+  window.CANVAS_MS = 1500;
+  window.canvas = { initialized: true, ready: true, loading: false, scene: null };
+  class Scene {
+    constructor(id, name, active = false) { Object.assign(this, { id, name, active }); }
+    get isView() { return canvas.scene === this; }
+    async view() {
+      __log.push(`view ${this.name}`);
+      canvas.loading = true; canvas.scene = this; canvas.ready = false;
+      await new Promise(r => setTimeout(r, CANVAS_MS));
+      canvas.loading = false; canvas.ready = true;
+      __log.push(`canvasReady ${this.name}`);
+      Hooks.call("canvasReady", canvas);
+      return this;
+    }
+    async activate() {
+      __log.push(`activate ${this.name}`);
+      for ( const s of scenes ) s.active = s === this;
+      Hooks.call("updateScene", this, { active: true });
+      this.view();
+      return this;
+    }
+  }
+  const scenes = [new Scene("scnTaverna000001", "Taverna do Javali", true), new Scene("scnPorto00000002", "Porto de Valkaria"), new Scene("scnAbismo0000003", "Abismo")];
+  scenes.get = id => scenes.find(s => s.id === id);
+  scenes.getName = n => scenes.find(s => s.name === n);
+  Object.defineProperty(scenes, "contents", { get: () => [...scenes] });
+  canvas.scene = scenes[0];
   window.ui = { notifications: { info: m => console.log("info", m), warn: m => console.warn("warn", m), error: m => window.__errors.push(`notif: ${m}`) } };
   const moduleEntry = {};
   window.game = {
     user: users[0],
     users,
+    scenes,
     i18n: { localize: s => s },
     modules: { get: () => moduleEntry },
     keybindings: { register: () => null },

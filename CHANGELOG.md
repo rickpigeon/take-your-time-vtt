@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0
+
+- Nova seção **Cena** em todas as telas: "Levar todos para a cena" ativa a cena escolhida, como o menu de cenas, e leva todos os conectados para ela.
+- "Quando trocar": **Por trás da tela** (padrão) troca com a tela cobrindo tudo, e a saída de cada jogador espera a cena nova terminar de carregar, até 20 s. **Depois que a tela sumir** troca quando a saída acaba.
+- Se a cena já está ativa, só quem está olhando outra cena é levado de volta.
+- "Encerrar para todos" no meio da entrada não mostra a troca: a entrada termina, a cena troca e a tela sai quando a cena nova está pronta. "Esconder só para mim" (Esc) continua saindo na hora.
+- A cena de destino não fica salva entre sessões (para ninguém trocar de cena sem querer); os favoritos guardam a cena.
+- Um aviso perto dos botões mostra para qual cena todos vão.
+- API: `play(efeito, { cena: "Nome ou id", cenaQuando: "coberta" | "depois" })`.
+
 ## 2.0.0
 
 - O módulo não precisa mais de macro. A tela da macro antiga virou a tela "Take Your Time", editável no painel.

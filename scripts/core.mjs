@@ -19,6 +19,8 @@ export { configure } from "./env.mjs";
 /** Uma tela "até encerrar" some sozinha depois disso, para ninguém ficar preso se o mestre cair. */
 const SAFETY_MS = 30 * 60 * 1000;
 const PRELOAD_MS = 900;
+/** O máximo que a saída espera pelo exitGate (ex.: a cena nova carregar) antes de sair assim mesmo. */
+export const GATE_MAX_MS = 20000;
 
 let fullscreen = null;
 
@@ -55,15 +57,21 @@ function preload(src) {
  * @param {HTMLElement} [options.container]  onde montar (padrão: tela cheia no body)
  * @param {boolean} [options.preview]        prévia do painel: sem som, espera encurtada
  * @param {number} [options.seed]            semente do cenário (a mesma para todos os jogadores)
+ * @param {Function} [options.exitGate]      () => Promise; a saída espera por ela (no máximo GATE_MAX_MS)
  * @returns {Promise<Run>}
  */
-export async function play(effectId, raw = {}, { container = null, preview = false, seed = null } = {}) {
+export async function play(effectId, raw = {}, { container = null, preview = false, seed = null, exitGate = null } = {}) {
   const fx = getEffect(effectId);
   if ( !fx ) throw new Error(`Take Your Time: efeito desconhecido "${effectId}"`);
   const o = normalize(fx, raw);
   const images = (fx.fields ?? []).filter(f => f.type === "image").map(f => o[f.key]).filter(Boolean);
   await Promise.all(images.map(preload));
-  const run = new Run(fx, o, { container, preview, seed: Number.isFinite(seed) ? seed : Math.floor(Math.random() * 2 ** 31) });
+  const run = new Run(fx, o, {
+    container,
+    preview,
+    seed: Number.isFinite(seed) ? seed : Math.floor(Math.random() * 2 ** 31),
+    exitGate: !preview && typeof exitGate === "function" ? exitGate : null
+  });
   if ( !preview ) {
     if ( fullscreen && fullscreen !== run ) fullscreen.destroy();
     fullscreen = run;
@@ -75,11 +83,13 @@ export async function play(effectId, raw = {}, { container = null, preview = fal
 }
 
 export class Run {
-  constructor(fx, o, { container, preview, seed }) {
+  constructor(fx, o, { container, preview, seed, exitGate = null }) {
     this.fx = fx;
     this.o = o;
     this.preview = !!preview;
     this.seed = seed;
+    this.exitGate = exitGate;
+    this.gating = false;
     this.t = timingOf(fx, o, { preview });
     this.rng = makeRng(seed);
     this.frames = new Set();
@@ -124,7 +134,7 @@ export class Run {
       if ( env.isGM() ) {
         this.addGMButtons();
         const onKey = ev => {
-          if ( ev.key === "Escape" ) this.finish();
+          if ( ev.key === "Escape" ) this.finish({ force: true });
         };
         window.addEventListener("keydown", onKey, true);
         this.cleanups.push(() => window.removeEventListener("keydown", onKey, true));
@@ -152,7 +162,7 @@ export class Run {
       });
       bar.append(btn);
     };
-    make("fa-eye-slash", "Esconder só para mim (Esc)", () => this.finish());
+    make("fa-eye-slash", "Esconder só para mim (Esc)", () => this.finish({ force: true }));
     make("fa-stop", "Encerrar para todos", () => (env.onGMStop ? env.onGMStop() : this.finish()));
     this.root.append(bar);
   }
@@ -180,9 +190,21 @@ export class Run {
     }
   }
 
-  /** Vai para a saída agora (ou ignora se já está saindo). */
-  finish() {
+  /**
+   * Vai para a saída (ou ignora se já está saindo). Com exitGate, a saída espera a promessa
+   * terminar (no máximo GATE_MAX_MS) e o efeito segue na espera até lá; force sai na hora.
+   */
+  finish({ force = false } = {}) {
     if ( this.ended || this.phase === "out" ) return;
+    if ( !force && this.exitGate ) {
+      if ( this.gating ) return;
+      this.gating = true;
+      const gate = this.exitGate;
+      const cap = new Promise(resolve => setTimeout(resolve, GATE_MAX_MS));
+      const wait = Promise.resolve().then(gate).catch(err => console.warn("Take Your Time | saída", err));
+      Promise.race([wait, cap]).then(() => this.finish({ force: true }));
+      return;
+    }
     for ( const id of this.timers ) clearTimeout(id);
     this.timers.clear();
     this.setPhase("out");
